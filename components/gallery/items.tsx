@@ -1,9 +1,5 @@
-'use client';
-
-import Image from 'next/image';
 import { MouseEvent, useRef, useState } from 'react';
 import { Carousel } from 'react-responsive-carousel';
-import 'react-responsive-carousel/lib/styles/carousel.css';
 
 export function GalleryItems({ images }: { images: { src: string; alt: string }[] }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -32,7 +28,7 @@ export function GalleryItems({ images }: { images: { src: string; alt: string }[
                 data-index={index}
                 onClick={onClickImage}
               >
-                <Image
+                <img
                   src={image.src}
                   alt={image.alt}
                   width={350}
@@ -67,11 +63,16 @@ export function GalleryItems({ images }: { images: { src: string; alt: string }[
           {images.map((image, index) => {
             return (
               <div key={index} style={{ position: 'relative', width: '100%', height: '80vh' }}>
-                <Image
+                <img
                   src={image.src}
                   alt={image.alt}
-                  fill
-                  style={{ objectFit: 'contain' }}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain'
+                  }}
                   loading="lazy"
                 />
               </div>

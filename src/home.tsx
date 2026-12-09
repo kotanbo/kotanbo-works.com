@@ -2,8 +2,9 @@ import { Gallery } from 'components/gallery';
 import { GithubItems } from 'components/github-items';
 import { QiitaItems } from 'components/qiita-items';
 import { SITE_OWNER } from 'constants/site';
+import type { SiteData } from './site-data';
 
-export default async function Home() {
+export default function Home({ repositories, posts, images }: SiteData) {
   return (
     <div id="main">
       <section id="about">
@@ -20,11 +21,11 @@ export default async function Home() {
           サービス、アプリを作ろうと思ったりする今日この頃ですが、機械学習に興味が湧き、数学の勉強をやり直しています。
         </p>
       </section>
-      <GithubItems />
-      <QiitaItems />
+      <GithubItems repositories={repositories} />
+      <QiitaItems posts={posts} />
       <section id="gallery">
         <h2>Recent Nomad</h2>
-        <Gallery />
+        <Gallery images={images} />
       </section>
     </div>
   );

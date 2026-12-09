@@ -1,7 +1,5 @@
-@import 'libs/vars';
-@import 'libs/functions';
-@import 'libs/mixins';
-@import 'libs/skel';
+@use "libs/functions";
+
 
 /*
 	Strata by HTML5 UP
@@ -34,8 +32,8 @@
 	input[type="password"],
 	input[type="email"],
 	select {
-		height: _size(element-height);
-		line-height: _size(element-height);
+		height: functions.size(element-height);
+		line-height: functions.size(element-height);
 	}
 
 	input[type="checkbox"],
@@ -66,13 +64,13 @@
 /* Header */
 
 	#header {
-		background-image: url('../../images/bg.jpg');
+		background-image: url('/images/bg.jpg');
 		background-repeat: no-repeat;
 		background-size: cover;
 		-ms-behavior: url('assets/js/ie/backgroundsize.min.htc');
 
 		h1 {
-			color: _palette(accent2, fg-bold);
+			color: functions.palette(accent2, fg-bold);
 		}
 	}
 
@@ -81,7 +79,7 @@
 	#footer {
 		.icons {
 			a {
-				color: _palette(accent2, fg-bold);
+				color: functions.palette(accent2, fg-bold);
 			}
 		}
 	}

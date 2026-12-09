@@ -3,21 +3,20 @@ import { GithubRepositoriesOperation, Repository } from './types';
 import { getRepositoriesQuery } from './queries/repository';
 
 const endpoint = `${GITHUB_GRAPHQL_API_ENDPOINT}`;
-const key = process.env.GH_API_TOKEN!;
+const key = process.env.GH_API_TOKEN;
+if (!key) {
+  throw new Error('GH_API_TOKEN is required. Set it in .env.local or the build environment.');
+}
 
 type ExtractVariables<T> = T extends { variables: object } ? T['variables'] : never;
 
 export async function githubFetch<T>({
-  cache = 'force-cache',
   headers,
   query,
-  tags,
   variables
 }: {
-  cache?: RequestCache;
   headers?: HeadersInit;
   query: string;
-  tags?: string[];
   variables?: ExtractVariables<T>;
 }): Promise<{ status: number; body: T } | never> {
   try {
@@ -31,11 +30,12 @@ export async function githubFetch<T>({
       body: JSON.stringify({
         ...(query && { query }),
         ...(variables && { variables })
-      }),
-      cache,
-      ...(tags && { next: { tags } })
+      })
     });
 
+    if (!result.ok) {
+      throw new Error(`github API request failed: ${result.status}`);
+    }
     const body = await result.json();
     if (body.errors) {
       throw body.errors[0];

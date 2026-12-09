@@ -1,7 +1,10 @@
 import { QIITA_API_BASE_URL } from 'lib/constants';
 import { Item } from './types';
 
-const key = process.env.QIITA_API_TOKEN!;
+const key = process.env.QIITA_API_TOKEN;
+if (!key) {
+  throw new Error('QIITA_API_TOKEN is required. Set it in .env.local or the build environment.');
+}
 
 type QueryParams = {
   [key: string]: string | number;
@@ -36,6 +39,9 @@ export async function qiitaFetch<T>({
       }
     });
 
+    if (!result.ok) {
+      throw new Error(`qiita API request failed: ${result.status}`);
+    }
     const body = await result.json();
     if (body.message) {
       throw Error(body.message);

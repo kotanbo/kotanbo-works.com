@@ -1,8 +1,7 @@
 import { SITE_OWNER } from 'constants/site';
-import { getRepositories } from 'lib/github';
+import type { Repository } from 'lib/github/types';
 
-export async function GithubItems() {
-  const repositories = await getRepositories();
+export function GithubItems({ repositories }: { repositories: Repository[] }) {
   if (repositories.length === 0) {
     return null;
   }

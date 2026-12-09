@@ -1,0 +1,5 @@
+allowBuilds:
+  esbuild: true
+  '@parcel/watcher': true
+minimumReleaseAgeExclude:
+  - vite@8.4.2

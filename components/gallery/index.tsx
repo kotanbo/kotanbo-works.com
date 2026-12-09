@@ -1,14 +1,10 @@
-import React from 'react';
-import path from 'path';
-import fs from 'fs';
 import { GalleryItems } from './items';
+import type { SiteData } from '../../src/site-data';
 
-export function Gallery() {
-  const nomadDirectory = path.join(process.cwd(), 'public', 'images', 'nomad');
-  const files = fs.readdirSync(nomadDirectory);
-  const images = files.map((file: string) => {
-    return { src: path.join('images', 'nomad', file), alt: '' };
-  });
-
-  return <div>{images && <GalleryItems images={images} />}</div>;
+export function Gallery({ images }: Pick<SiteData, 'images'>) {
+  return (
+    <div>
+      <GalleryItems images={images} />
+    </div>
+  );
 }

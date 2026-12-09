@@ -6,28 +6,41 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # Action の固定方針
+    # - GitHub 公式の actions/*：提供元を信頼し、バージョンタグで更新を受け入れる
+    # - その他：タグの付け替えによるコード変更を防ぐため、完全なコミット SHA に固定
     steps:
-      - uses: actions/checkout@v3
-
-      - name: Setup node 20.x
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
         with:
-          node-version: '20.x'
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
 
       - name: Install
-        run: yarn install
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint and format check
+        run: pnpm lint && pnpm format:check
 
       - name: Build
-        run: yarn build
+        run: pnpm build
         env:
           PUBLIC_URL: 'https://kotanbo-works.com'
           GH_API_TOKEN: ${{ secrets.GH_API_TOKEN }}
           QIITA_API_TOKEN: ${{ secrets.QIITA_API_TOKEN }}
 
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./out
+          publish_dir: ./dist
           cname: kotanbo-works.com
           enable_jekyll: false

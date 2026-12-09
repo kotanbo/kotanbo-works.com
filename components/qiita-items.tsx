@@ -1,9 +1,7 @@
 import { SITE_OWNER } from 'constants/site';
-import { getPosts } from 'lib/qiita';
+import type { Item } from 'lib/qiita/types';
 
-export async function QiitaItems() {
-  const posts = await getPosts();
-
+export function QiitaItems({ posts }: { posts: Item[] }) {
   if (posts.length === 0) {
     return null;
   }
