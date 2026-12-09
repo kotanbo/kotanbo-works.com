@@ -9,16 +9,12 @@ export default function Home({ repositories, posts, images }: SiteData) {
     <div id="main">
       <section id="about">
         <h2>About {SITE_OWNER.name}</h2>
-        <p>主に和歌山で活動しているフリーランスのエンジニアです。</p>
+        <p>和歌山で活動しているフリーランスのソフトウェアエンジニアです。</p>
         <p>
           組み込み（携帯電話）、Web
-          系・業務系システム、スマホアプリ（iOS、Android）開発に従事してきましたが、最近はバックエンド
-          Laravel または ASP.NET、フロントエンド Vue.js 辺りを使って小規模 Web
-          系システムの開発をやっていることが多いです。
-        </p>
-        <p>
-          Web
-          サービス、アプリを作ろうと思ったりする今日この頃ですが、機械学習に興味が湧き、数学の勉強をやり直しています。
+          系・業務系システム、スマホアプリ（iOS、Android）の開発に従事してきました。 最近は Codex や
+          Claude Code を活用し、AWS の API Gateway、Lambda、RDS によるバックエンド開発と、Swift +
+          SwiftUI や Kotlin + Jetpack Compose によるスマホアプリ開発を行うことが多いです。
         </p>
       </section>
       <GithubItems repositories={repositories} />
