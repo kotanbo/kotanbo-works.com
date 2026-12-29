@@ -1,4 +1,3 @@
-import { readdir } from 'node:fs/promises';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { App } from './app';
 import { getRepositories } from '../lib/github';
@@ -7,11 +6,7 @@ import { SITE_METADATA } from '../constants/site';
 import type { SiteData } from './site-data';
 
 export async function loadSiteData(): Promise<SiteData> {
-  const [repositories, posts, files] = await Promise.all([
-    getRepositories(),
-    getPosts(),
-    readdir(new URL('../public/images/nomad/', import.meta.url))
-  ]);
+  const [repositories, posts] = await Promise.all([getRepositories(), getPosts()]);
   return {
     repositories: repositories.map(({ id, name, description, url }) => ({
       id,
@@ -19,11 +14,7 @@ export async function loadSiteData(): Promise<SiteData> {
       description,
       url
     })),
-    posts: posts.map(({ id, title, url }) => ({ id, title, url })),
-    images: files
-      .filter((file) => /\.(jpe?g|png|webp|gif|avif)$/i.test(file))
-      .sort()
-      .map((file) => ({ src: `images/nomad/${encodeURIComponent(file)}`, alt: '' }))
+    posts: posts.map(({ id, title, url }) => ({ id, title, url }))
   };
 }
 

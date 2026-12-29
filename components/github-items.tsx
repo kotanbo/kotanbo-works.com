@@ -20,14 +20,13 @@ export function GithubItems({ repositories }: { repositories: Repository[] }) {
   return (
     <section id="github">
       <h2>GitHub</h2>
-      <ul className="alt">{items}</ul>
-      <ul className="actions">
-        <li>
-          <a href={SITE_OWNER.githubUrl} className="button">
-            Show More Items
-          </a>
-        </li>
-      </ul>
+      <a className="profile-link" href={SITE_OWNER.githubUrl}>
+        github.com/kotanbo <span aria-hidden="true">↗</span>
+      </a>
+      <details className="activity-details">
+        <summary>リポジトリ一覧（{repositories.length}）</summary>
+        <ul className="activity-list">{items}</ul>
+      </details>
     </section>
   );
 }

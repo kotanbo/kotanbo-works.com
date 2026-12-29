@@ -18,14 +18,13 @@ export function QiitaItems({ posts }: { posts: Item[] }) {
   return (
     <section id="qiita">
       <h2>Qiita</h2>
-      <ul className="alt">{items}</ul>
-      <ul className="actions">
-        <li>
-          <a href={SITE_OWNER.qiitaUrl} className="button">
-            Show More Items
-          </a>
-        </li>
-      </ul>
+      <a className="profile-link" href={SITE_OWNER.qiitaUrl}>
+        qiita.com/kotanbo <span aria-hidden="true">↗</span>
+      </a>
+      <details className="activity-details">
+        <summary>記事一覧（{posts.length}）</summary>
+        <ul className="activity-list">{items}</ul>
+      </details>
     </section>
   );
 }

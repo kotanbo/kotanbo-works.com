@@ -7,13 +7,5 @@
   "tabWidth": 2,
   "sortImports": false,
   "sortPackageJson": false,
-  "ignorePatterns": [
-    ".vercel/**",
-    "dist/**",
-    "public/**",
-    "pnpm-lock.yaml",
-    "src/styles/scss/**",
-    "src/styles/fonts/**",
-    "src/styles/css/font-awesome.min.css"
-  ]
+  "ignorePatterns": ["dist/**", "public/**", "pnpm-lock.yaml"]
 }
