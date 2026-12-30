@@ -1,3 +1,4 @@
+import { NightScene } from 'components/night-scene';
 import { GithubItems } from 'components/github-items';
 import { QiitaItems } from 'components/qiita-items';
 import { Works } from 'components/works';
@@ -8,6 +9,7 @@ export default function Home({ repositories, posts }: SiteData) {
   return (
     <main id="main" tabIndex={-1}>
       <section id="about" className="hero" aria-labelledby="site-title">
+        <NightScene />
         <img className="avatar" src={SITE_OWNER.avatarUrl} alt="" width={80} height={80} />
         <h1 id="site-title">{SITE_OWNER.name}</h1>
         <p className="hero-intro">和歌山で活動するソフトウェアエンジニア</p>

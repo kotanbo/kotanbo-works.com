@@ -19,26 +19,9 @@ html {
   scroll-padding-top: 24px;
 }
 body {
-  isolation: isolate;
   margin: 0;
   min-width: 320px;
   line-height: 1.8;
-}
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: url('/images/night-shrine.png') center top / cover no-repeat;
-  pointer-events: none;
-}
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, #03101d10 0%, #03101d05 35%, #03101d55 100%);
-  pointer-events: none;
 }
 a {
   color: inherit;
@@ -48,6 +31,7 @@ a:hover {
   color: var(--accent);
 }
 a:focus-visible,
+button:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 5px;
@@ -78,6 +62,9 @@ summary {
   transform: translateY(0);
 }
 .site-header {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 1px 6px #001429;
   max-width: 1536px;
   margin: auto;
   padding: 22px 4%;
@@ -98,21 +85,83 @@ summary {
   font-size: 16px;
   font-weight: 650;
 }
-#main {
-  max-width: 1160px;
-  margin: auto;
-  padding: 0 24px;
+
+#works,
+.activity-grid {
+  width: calc(100% - 48px);
+  margin-inline: auto;
+}
+#works {
+  max-width: min(1112px, 76vw);
+  padding-top: 32px;
+}
+
+#root {
+  isolation: isolate;
 }
 .hero {
   text-align: center;
-  padding: 12px 0 46px;
-  text-shadow: 0 2px 18px #00101e;
+  padding: 10px 20px 0;
+  text-shadow:
+    0 2px 9px #001123,
+    0 1px 3px #001123;
+}
+.hero::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 2px;
+  background: var(--accent);
+  margin: 22px auto 0;
+}
+.night-scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.landscape {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  top: clamp(-13vw, 50% - 100vw / 3, 0px);
+}
+.landscape img,
+.landscape canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.landscape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#00112940, transparent 36%, #06132335 86%, #061323);
+}
+.motion-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  border: 1px solid #ffedcc66;
+  color: #fff0cb;
+  background: #061323aa;
+  border-radius: 50%;
+}
+.motion-toggle:hover {
+  border-color: var(--accent);
 }
 .avatar {
   display: block;
-  margin: 0 auto 14px;
+  margin: 0 auto 12px;
   border-radius: 50%;
-  box-shadow: 0 0 24px #e5bd3a15;
 }
 h1 {
   font-size: clamp(30px, 4vw, 48px);
@@ -152,15 +201,6 @@ h1 {
 .about-body p + p {
   margin-top: 12px;
 }
-.hero::after {
-  content: '';
-  display: block;
-  width: 48px;
-  height: 2px;
-  background: var(--accent);
-  margin: 25px auto 0;
-  box-shadow: 0 0 12px #f4c36e44;
-}
 #works > h2 {
   font-size: 34px;
   line-height: 1.2;
@@ -181,7 +221,8 @@ h1 {
   overflow: hidden;
   border: 1px solid #e4d6b84d;
   border-radius: 16px;
-  background: linear-gradient(135deg, #132331ed, #0c1925ef);
+  background: linear-gradient(135deg, #13233199, #0c1925bd);
+  backdrop-filter: blur(7px);
   box-shadow: 0 12px 36px #0003;
   transition:
     border-color 0.2s,
@@ -299,40 +340,55 @@ h1 {
 .site-footer small {
   font-size: 11px;
 }
-@media (min-width: 1600px) {
-  .hero {
-    padding-top: 35px;
-    padding-bottom: 60px;
+@media (max-width: 900px) {
+  .site-header {
+    position: relative;
+    justify-content: center;
+  }
+  .site-brand {
+    display: none;
+  }
+  .avatar {
+    width: 60px;
+    height: 60px;
+  }
+  .activity-grid {
+    text-shadow: 0 1px 5px #001123;
   }
 }
 @media (max-width: 736px) {
-  body::before {
-    background-position: 75% top;
+  .landscape {
+    width: clamp(100%, 564px, 116%);
+    top: max(0px, 320px - 68vw);
   }
-  body::after {
-    background: linear-gradient(180deg, #03101d22, #03101d80 60%);
+  .landscape::after {
+    background: linear-gradient(#061323, transparent 19%, transparent 88%, #061323);
+  }
+  .hero {
+    padding-top: 18px;
+  }
+  .hero::after {
+    margin-top: 14px;
+  }
+  .motion-toggle {
+    width: 36px;
+    height: 36px;
+    right: 10px;
+    bottom: 10px;
   }
   .site-header {
-    padding: 18px 20px;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .site-brand {
-    font-size: 16px;
+    padding: 18px 12px 0;
   }
   .site-header nav {
     gap: 24px;
     font-size: 13px;
   }
-  #main {
-    padding: 0 20px;
+  #works,
+  .activity-grid {
+    width: calc(100% - 40px);
   }
-  .hero {
-    padding: 26px 0 36px;
-  }
-  .avatar {
-    width: 68px;
-    height: 68px;
+  .about-details {
+    margin-top: 10px;
   }
   .hero-intro {
     font-size: 13px;
@@ -343,9 +399,12 @@ h1 {
   .about-body {
     padding: 18px;
   }
+  #works {
+    max-width: none;
+  }
   #works > h2 {
     font-size: 28px;
-    margin-bottom: 20px;
+    margin-bottom: 12px;
   }
   .works-grid {
     grid-template-columns: 1fr;
