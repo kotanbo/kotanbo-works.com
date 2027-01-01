@@ -3,14 +3,25 @@ const works = [
     name: '願い火',
     url: 'https://negaibi.app/',
     image: '/images/works/negaibi.jpg',
-    description: '願いが火になる、小さな村。URL を共有した友だちだけが入れる Web サービスです。'
+    description: (
+      <>
+        願いが火になる、小さな村。
+        <br />
+        友だちや家族との気軽なグループチャットに。
+      </>
+    )
   },
   {
     name: 'よせぞら',
     url: 'https://yosezora.kotanbo.workers.dev/',
     image: '/images/works/yosezora.jpg',
-    description:
-      'みんなの言葉を、ひとつの空に寄せる Web サービス。専用の URL を共有して、友だちと言葉を集められます。'
+    description: (
+      <>
+        みんなの言葉を、ひとつの空に。
+        <br />
+        イベントや集まりで、参加者みんなが想いや感想を共有する場所に。
+      </>
+    )
   },
   {
     name: 'バドミントン大会 対戦表作成',
